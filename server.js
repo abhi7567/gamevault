@@ -15,8 +15,14 @@ const DATA_FILE = path.join(DATA_DIR, 'apps.json');
 const ADS_FILE = path.join(DATA_DIR, 'ads.json');
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 
-const AD_CODE =
+const GRID_AD_CODE =
   '<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/af86d77c9f2e869238ff12333390ce89"></script>\n<div id="container-af86d77c9f2e869238ff12333390ce89"></div>';
+
+const GATE_AD_CODE =
+  "<script>\n  atOptions = {\n    'key' : '4b45bd6705ae0b640b6fcee28df50fa2',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bicea.org/22/4b45bd6705ae0b640b6fcee28df50fa2\"></script>";
+
+const FOOTER_AD_CODE =
+  "<script>\n  atOptions = {\n    'key' : '7e671df0b90ef829970be532f25a3727',\n    'format' : 'iframe',\n    'height' : 90,\n    'width' : 728,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bicea.org/22/7e671df0b90ef829970be532f25a3727\"></script>";
 
 const DEFAULT_ADS = {
   enabled: true,
@@ -24,18 +30,18 @@ const DEFAULT_ADS = {
   placements: {
     grid: true,
     downloadGate: true,
-    footerBanner: false,
+    footerBanner: true,
   },
   codes: {
-    gridHtml: AD_CODE,
-    downloadGateHtml: AD_CODE,
-    footerBannerHtml: '',
+    gridHtml: GRID_AD_CODE,
+    downloadGateHtml: GATE_AD_CODE,
+    footerBannerHtml: FOOTER_AD_CODE,
   },
   sponsor: {
-    title: 'CloudPlay Pro Pass',
-    subtitle: 'Stream PC & console titles on mobile with zero lag.',
-    cta: 'Learn More',
-    url: 'https://example.com',
+    title: 'Featured Offer',
+    subtitle: 'Exclusive gaming deals & rewards.',
+    cta: 'Open Offer',
+    url: 'https://arwf.org/4/95dbf5fc5bd5d53c6dac27174a18cb59',
   },
 };
 
