@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: vault-games-apps
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_PASSWORD
+        value: admin123

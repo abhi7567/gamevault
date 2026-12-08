@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "countdownSeconds": 5,
+  "placements": {
+    "grid": true,
+    "downloadGate": true,
+    "footerBanner": true
+  },
+  "codes": {
+    "gridHtml": "",
+    "downloadGateHtml": "",
+    "footerBannerHtml": ""
+  },
+  "sponsor": {
+    "title": "CloudPlay Pro Pass",
+    "subtitle": "Stream PC & console titles on mobile with zero lag.",
+    "cta": "Learn More",
+    "url": "https://example.com"
+  }
+}
