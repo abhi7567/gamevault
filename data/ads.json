@@ -4,11 +4,11 @@
   "placements": {
     "grid": true,
     "downloadGate": true,
-    "footerBanner": true
+    "footerBanner": false
   },
   "codes": {
-    "gridHtml": "",
-    "downloadGateHtml": "",
+    "gridHtml": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bicea.org/21/af86d77c9f2e869238ff12333390ce89\"></script>\n<div id=\"container-af86d77c9f2e869238ff12333390ce89\"></div>",
+    "downloadGateHtml": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bicea.org/21/af86d77c9f2e869238ff12333390ce89\"></script>\n<div id=\"container-af86d77c9f2e869238ff12333390ce89\"></div>",
     "footerBannerHtml": ""
   },
   "sponsor": {

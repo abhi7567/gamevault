@@ -15,17 +15,20 @@ const DATA_FILE = path.join(DATA_DIR, 'apps.json');
 const ADS_FILE = path.join(DATA_DIR, 'ads.json');
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 
+const AD_CODE =
+  '<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/af86d77c9f2e869238ff12333390ce89"></script>\n<div id="container-af86d77c9f2e869238ff12333390ce89"></div>';
+
 const DEFAULT_ADS = {
   enabled: true,
   countdownSeconds: 5,
   placements: {
     grid: true,
     downloadGate: true,
-    footerBanner: true,
+    footerBanner: false,
   },
   codes: {
-    gridHtml: '',
-    downloadGateHtml: '',
+    gridHtml: AD_CODE,
+    downloadGateHtml: AD_CODE,
     footerBannerHtml: '',
   },
   sponsor: {

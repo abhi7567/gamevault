@@ -9,9 +9,26 @@ export default function AdSlot({ variant = 'banner', html = '', sponsor }) {
     if (!el || !html || !html.trim()) return;
 
     el.innerHTML = '';
-    const range = document.createRange();
-    const fragment = range.createContextualFragment(html);
-    el.appendChild(fragment);
+    const tpl = document.createElement('template');
+    tpl.innerHTML = html.trim();
+
+    const scripts = [];
+    Array.from(tpl.content.childNodes).forEach((node) => {
+      if (node.nodeName === 'SCRIPT') {
+        scripts.push(node);
+      } else {
+        el.appendChild(node.cloneNode(true));
+      }
+    });
+
+    scripts.forEach((oldScript) => {
+      const s = document.createElement('script');
+      Array.from(oldScript.attributes).forEach((attr) => {
+        s.setAttribute(attr.name, attr.value);
+      });
+      if (oldScript.textContent) s.textContent = oldScript.textContent;
+      el.appendChild(s);
+    });
   }, [html]);
 
   // If Admin pasted real ad network HTML/script (AdSense, Adsterra, Monetag, etc.)
