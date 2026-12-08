@@ -32,11 +32,13 @@ const DEFAULT_ADS = {
     grid: true,
     downloadGate: true,
     footerBanner: true,
+    cornerVideo: true,
   },
   codes: {
     gridHtml: GRID_AD_CODE,
     downloadGateHtml: GATE_AD_CODE,
     footerBannerHtml: FOOTER_AD_CODE,
+    cornerVideoHtml: '',
   },
   sponsor: {
     title: 'Featured Offer',

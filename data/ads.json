@@ -4,12 +4,14 @@
   "placements": {
     "grid": true,
     "downloadGate": true,
-    "footerBanner": true
+    "footerBanner": true,
+    "cornerVideo": true
   },
   "codes": {
     "gridHtml": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bicea.org/21/af86d77c9f2e869238ff12333390ce89\"></script>\n<div id=\"container-af86d77c9f2e869238ff12333390ce89\"></div>",
     "downloadGateHtml": "<script>\n  atOptions = {\n    'key' : '4b45bd6705ae0b640b6fcee28df50fa2',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bicea.org/22/4b45bd6705ae0b640b6fcee28df50fa2\"></script>",
-    "footerBannerHtml": "<script>\n  atOptions = {\n    'key' : '7e671df0b90ef829970be532f25a3727',\n    'format' : 'iframe',\n    'height' : 90,\n    'width' : 728,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bicea.org/22/7e671df0b90ef829970be532f25a3727\"></script>"
+    "footerBannerHtml": "<script>\n  atOptions = {\n    'key' : '7e671df0b90ef829970be532f25a3727',\n    'format' : 'iframe',\n    'height' : 90,\n    'width' : 728,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bicea.org/22/7e671df0b90ef829970be532f25a3727\"></script>",
+    "cornerVideoHtml": ""
   },
   "sponsor": {
     "title": "Featured Offer",

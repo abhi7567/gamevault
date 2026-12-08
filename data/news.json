@@ -1,5 +1,20 @@
 [
   {
+    "id": "gta-6-pc-release-port-requirements",
+    "title": "GTA 6 PC Release Date, Port Upgrades & Expected System Requirements: Everything We Know",
+    "category": "Industry",
+    "author": "VAULT Editorial",
+    "readTime": "7 min read",
+    "accent": "#ec4899",
+    "coverUrl": "/images/gta6-cover.jpg",
+    "galleryImages": [
+      "/images/gta6-pc.jpg"
+    ],
+    "summary": "A complete deep dive into Grand Theft Auto VI's PC release window, RAGE engine PC port upgrades, DLSS/FSR support, and expected minimum & recommended PC specs.",
+    "content": "Grand Theft Auto VI is easily the most anticipated open-world release of the decade, and while Rockstar Games is targeting PlayStation 5 and Xbox Series X|S first, PC gamers have one big question: when is GTA 6 coming to PC, and how demanding will the PC port be?\n\n## GTA 6 PC Release Window: Why PC Comes Later\nFollowing Rockstar's historical playbook with GTA V and Red Dead Redemption 2, the PC edition is expected to arrive roughly 12 to 18 months after the initial console launch. That staggered schedule gives Rockstar's engineering teams time to tune the RAGE 9 engine specifically for desktop GPUs, unlocked frame rates, and ultrawide displays.\n\nIndustry analysts and supply-chain leaks point toward a late 2026 or 2027 PC arrival, launching simultaneously across Rockstar Games Launcher and Steam with full cloud-save and GTA Online next-gen parity.\n\n## What to Expect From the GTA 6 PC Port\nUnlike older console ports, GTA 6 on PC is expected to ship with full hardware-accelerated ray tracing out of the box—covering ray-traced global illumination (RTGI), realistic puddle and car-paint reflections across Vice City's neon-lit streets, and denser NPC traffic.\n\nTo keep frame rates high at 1440p and 4K, the PC port is widely expected to include NVIDIA DLSS with Frame Generation, AMD FSR 3+, Intel XeSS, uncapped FPS support, DirectStorage fast asset streaming, and native 21:9 / 32:9 ultrawide aspect ratios.\n\n## Expected GTA 6 PC Minimum System Requirements (1080p / 60 FPS Low-Medium)\nOS: Windows 11 64-bit (23H2 or newer) | CPU: Intel Core i5-12400F or AMD Ryzen 5 5600X | RAM: 16 GB Dual-Channel DDR4/DDR5 | GPU: NVIDIA GeForce RTX 3060 (12 GB) or AMD Radeon RX 6700 XT | Storage: 150 GB+ NVMe SSD (DirectStorage recommended).\n\n## Expected GTA 6 PC Recommended System Requirements (1440p / 4K High + Ray Tracing)\nOS: Windows 11 64-bit | CPU: Intel Core i7-13700K or AMD Ryzen 7 7800X3D | RAM: 32 GB DDR5 | GPU: NVIDIA GeForce RTX 4070 Super / RTX 5070 or AMD Radeon RX 7900 XT | Storage: 180 GB Gen4 NVMe SSD.\n\n## Should You Upgrade Your PC Now?\nIf you are currently running an 8 GB VRAM GPU or a spinning HDD, GTA 6's dense Leonida map and ray-traced lighting will be the biggest reason to move to at least 12 GB+ VRAM and a fast NVMe SSD before the PC port lands.",
+    "createdAt": "2026-12-09T01:25:00.000Z"
+  },
+  {
     "id": "mobile-120fps-era-2026",
     "title": "120FPS Mobile Gaming Goes Mainstream on Mid-Range Android Chips",
     "category": "Mobile Gaming",

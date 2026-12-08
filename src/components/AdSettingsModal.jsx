@@ -127,6 +127,7 @@ export default function AdSettingsModal({ isOpen, onClose, adConfig, adminToken,
               { key: 'grid', label: 'In-Grid Native Ad' },
               { key: 'downloadGate', label: 'Download Gate Ad' },
               { key: 'footerBanner', label: 'Bottom Banner Ad' },
+              { key: 'cornerVideo', label: 'Corner Video Ad' },
             ].map((p) => (
               <label
                 key={p.key}
@@ -199,6 +200,21 @@ export default function AdSettingsModal({ isOpen, onClose, adConfig, adminToken,
               value={form.codes?.footerBannerHtml || ''}
               onChange={(e) =>
                 setForm({ ...form, codes: { ...form.codes, footerBannerHtml: e.target.value } })
+              }
+            />
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--text-dim)', marginBottom: 5 }}>
+              Corner Video Ad HTML / VAST Script
+            </label>
+            <textarea
+              className="glass-input"
+              rows={2}
+              placeholder="Paste VAST / Outstream video ad script..."
+              value={form.codes?.cornerVideoHtml || ''}
+              onChange={(e) =>
+                setForm({ ...form, codes: { ...form.codes, cornerVideoHtml: e.target.value } })
               }
             />
           </div>

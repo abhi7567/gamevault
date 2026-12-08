@@ -18,6 +18,7 @@ import AdSettingsModal from './components/AdSettingsModal';
 import NewsSection from './components/NewsSection';
 import NewsModal from './components/NewsModal';
 import PublishNewsModal from './components/PublishNewsModal';
+import CornerVideoAd from './components/CornerVideoAd';
 
 const TYPE_FILTERS = [
   { id: 'all', label: 'All' },
@@ -577,11 +578,14 @@ export default function App() {
         onClose={() => setSelectedArticle(null)}
         isAdmin={isAdmin}
         adminToken={adminToken}
+        adConfig={adConfig}
         onDeleted={(id) => {
           setNews((prev) => prev.filter((n) => n.id !== id));
           showToast('Article deleted');
         }}
       />
+
+      <CornerVideoAd adConfig={adConfig} />
 
       {isAdmin && (
         <>
