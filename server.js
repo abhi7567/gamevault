@@ -13,6 +13,7 @@ const adminTokens = new Set();
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'apps.json');
 const ADS_FILE = path.join(DATA_DIR, 'ads.json');
+const NEWS_FILE = path.join(DATA_DIR, 'news.json');
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 
 const GRID_AD_CODE =
@@ -59,6 +60,22 @@ function readAds() {
 
 function writeAds(config) {
   fs.writeFileSync(ADS_FILE, JSON.stringify(config, null, 2));
+}
+
+function readNews() {
+  if (!fs.existsSync(NEWS_FILE)) {
+    fs.writeFileSync(NEWS_FILE, '[]');
+    return [];
+  }
+  try {
+    return JSON.parse(fs.readFileSync(NEWS_FILE, 'utf-8'));
+  } catch {
+    return [];
+  }
+}
+
+function writeNews(items) {
+  fs.writeFileSync(NEWS_FILE, JSON.stringify(items, null, 2));
 }
 
 [DATA_DIR, UPLOAD_DIR].forEach((dir) => {
@@ -420,6 +437,73 @@ app.delete('/api/apps/:id', requireAdmin, (req, res) => {
     return res.status(404).json({ error: 'Not found' });
   }
   writeApps(next);
+  res.json({ ok: true });
+});
+
+app.get('/api/news', (req, res) => {
+  let news = readNews();
+  const { q, category } = req.query;
+  if (category && category !== 'All') {
+    news = news.filter((n) => n.category === category);
+  }
+  if (q && q.trim()) {
+    const query = q.trim().toLowerCase();
+    news = news.filter(
+      (n) =>
+        n.title.toLowerCase().includes(query) ||
+        n.summary.toLowerCase().includes(query) ||
+        n.category.toLowerCase().includes(query)
+    );
+  }
+  res.json(news);
+});
+
+app.post('/api/news', requireAdmin, upload.single('coverFile'), (req, res) => {
+  const {
+    title,
+    category = 'Gaming',
+    author = 'VAULT Editorial',
+    readTime = '3 min read',
+    summary = '',
+    content = '',
+    accent = '#38bdf8',
+  } = req.body;
+
+  if (!title || !title.trim()) {
+    return res.status(400).json({ error: 'Title is required' });
+  }
+
+  const news = readNews();
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+  const article = {
+    id: `${slug || 'news'}-${Date.now().toString(36)}`,
+    title: title.trim(),
+    category: category.trim(),
+    author: author.trim(),
+    readTime: readTime.trim(),
+    accent,
+    coverUrl: req.file ? `/uploads/${req.file.filename}` : null,
+    summary: summary.trim() || content.trim().slice(0, 140),
+    content: content.trim() || summary.trim(),
+    createdAt: new Date().toISOString(),
+  };
+
+  news.unshift(article);
+  writeNews(news);
+  res.status(201).json(article);
+});
+
+app.delete('/api/news/:id', requireAdmin, (req, res) => {
+  const news = readNews();
+  const next = news.filter((n) => n.id !== req.params.id);
+  if (next.length === news.length) {
+    return res.status(404).json({ error: 'Not found' });
+  }
+  writeNews(next);
   res.json({ ok: true });
 });
 

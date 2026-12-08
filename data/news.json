@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mobile-120fps-era-2026",
+    "title": "120FPS Mobile Gaming Goes Mainstream on Mid-Range Android Chips",
+    "category": "Mobile Gaming",
+    "author": "VAULT Editorial",
+    "readTime": "3 min read",
+    "accent": "#38bdf8",
+    "coverUrl": null,
+    "summary": "New Vulkan driver optimizations and frame-pacing tools are bringing console-smooth 120Hz gameplay to everyday Android phones.",
+    "content": "Mobile hardware has crossed a major milestone this season. With updated Vulkan 1.4 drivers and smarter thermal throttling, mid-range Android devices can now sustain 120FPS in competitive racers and arena shooters without draining battery in under an hour.\n\nDevelopers are also shipping lighter shader pipelines and dynamic resolution scaling, letting players choose between crisp native visuals or ultra-responsive competitive frame rates.",
+    "createdAt": "2026-12-08T14:00:00.000Z"
+  },
+  {
+    "id": "indie-crossplay-surge",
+    "title": "Indie Studios Lead the Charge With True PC-to-Android Crossplay",
+    "category": "Industry",
+    "author": "VAULT Editorial",
+    "readTime": "4 min read",
+    "accent": "#a855f7",
+    "coverUrl": null,
+    "summary": "Smaller teams are ditching platform walls, shipping unified builds where mobile and Windows players squad up seamlessly.",
+    "content": "Cross-progression and crossplay used to be reserved for massive AAA live-service games. Today, lightweight netcode libraries and unified input layers allow small indie teams to ship simultaneous Android APK and Windows EXE builds.\n\nPlayers can start a match on desktop, switch to phone on the commute, and keep every unlock synced in real time.",
+    "createdAt": "2026-12-07T11:30:00.000Z"
+  },
+  {
+    "id": "controller-support-android",
+    "title": "Best Low-Latency Settings for Bluetooth & USB-C Gaming Controllers",
+    "category": "Guides",
+    "author": "VAULT Editorial",
+    "readTime": "3 min read",
+    "accent": "#00f5d4",
+    "coverUrl": null,
+    "summary": "A quick breakdown on cutting input lag, disabling background battery savers, and mapping triggers for competitive play.",
+    "content": "If you play fast-paced shooters or drift racers on mobile, input latency matters more than raw graphics. Switching to a direct USB-C telescopic controller eliminates Bluetooth polling jitter.\n\nFor wireless pads, disabling adaptive battery optimization for your game and enabling Game Mode polling boosts responsiveness noticeably.",
+    "createdAt": "2026-12-06T09:15:00.000Z"
+  },
+  {
+    "id": "esports-arena-tournaments",
+    "title": "Community Arena Tournaments Open Winter Qualifiers",
+    "category": "Esports",
+    "author": "VAULT Editorial",
+    "readTime": "2 min read",
+    "accent": "#f43f5e",
+    "coverUrl": null,
+    "summary": "5v5 zero-gravity arena rosters are locking in ahead of this month's weekend brackets.",
+    "content": "Regional brackets for winter arena qualifiers officially open this week. Teams across mobile and PC lobbies will compete in best-of-three elimination rounds with standardized loadouts.\n\nSpectator replays and highlight reels will be featured directly in the Vault hub following the finals.",
+    "createdAt": "2026-12-05T16:45:00.000Z"
+  }
+]

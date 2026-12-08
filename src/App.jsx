@@ -15,6 +15,9 @@ import UploadModal from './components/UploadModal';
 import AdminLoginModal from './components/AdminLoginModal';
 import AdSlot from './components/AdSlot';
 import AdSettingsModal from './components/AdSettingsModal';
+import NewsSection from './components/NewsSection';
+import NewsModal from './components/NewsModal';
+import PublishNewsModal from './components/PublishNewsModal';
 
 const TYPE_FILTERS = [
   { id: 'all', label: 'All' },
@@ -31,14 +34,18 @@ const PLATFORM_FILTERS = [
 ];
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState('store');
   const [apps, setApps] = useState([]);
+  const [news, setNews] = useState([]);
   const [adConfig, setAdConfig] = useState(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [platformFilter, setPlatformFilter] = useState('All Platforms');
   const [selectedApp, setSelectedApp] = useState(null);
+  const [selectedArticle, setSelectedArticle] = useState(null);
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [publishNewsOpen, setPublishNewsOpen] = useState(false);
   const [adsOpen, setAdsOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [adminToken, setAdminToken] = useState(() => localStorage.getItem('vault_admin_token') || '');
@@ -49,10 +56,12 @@ export default function App() {
   useEffect(() => {
     Promise.all([
       fetch('/api/apps').then((r) => (r.ok ? r.json() : [])),
+      fetch('/api/news').then((r) => (r.ok ? r.json() : [])),
       fetch('/api/ads').then((r) => (r.ok ? r.json() : null)),
     ])
-      .then(([appsData, adsData]) => {
+      .then(([appsData, newsData, adsData]) => {
         setApps(appsData);
+        setNews(newsData);
         setAdConfig(adsData);
       })
       .catch((err) => console.error('Failed to load:', err))
@@ -161,25 +170,55 @@ export default function App() {
             flexWrap: 'wrap',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingLeft: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
+              onClick={() => setActiveTab('store')}
+              style={{ display: 'flex', alignItems: 'center', gap: 10, paddingLeft: 6, cursor: 'pointer' }}
+            >
+              <div
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 11,
+                  background: 'linear-gradient(135deg, rgba(56,189,248,0.28), rgba(139,92,246,0.28))',
+                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Gamepad2 size={18} strokeWidth={1.9} />
+              </div>
+              <span className="font-heading" style={{ fontSize: '1.08rem', fontWeight: 700, letterSpacing: '0.02em' }}>
+                VAULT
+              </span>
+            </div>
+
+            <nav
               style={{
-                width: 34,
-                height: 34,
-                borderRadius: 11,
-                background: 'linear-gradient(135deg, rgba(56,189,248,0.28), rgba(139,92,246,0.28))',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                display: 'inline-flex',
+                padding: 3,
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.05)',
+                border: '1px solid rgba(255,255,255,0.1)',
               }}
             >
-              <Gamepad2 size={18} strokeWidth={1.9} />
-            </div>
-            <span className="font-heading" style={{ fontSize: '1.08rem', fontWeight: 700, letterSpacing: '0.02em' }}>
-              VAULT
-            </span>
+              <button
+                onClick={() => setActiveTab('store')}
+                className={`glass-pill ${activeTab === 'store' ? 'active' : ''}`}
+                style={{ padding: '5px 13px', fontSize: '0.82rem' }}
+              >
+                Store
+              </button>
+              <button
+                onClick={() => setActiveTab('news')}
+                className={`glass-pill ${activeTab === 'news' ? 'active' : ''}`}
+                style={{ padding: '5px 13px', fontSize: '0.82rem' }}
+              >
+                News
+              </button>
+            </nav>
           </div>
 
           <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: 360 }}>
@@ -231,6 +270,17 @@ export default function App() {
       </header>
 
       <main className="container" style={{ paddingTop: 28, paddingBottom: 42, minHeight: 'calc(100vh - 110px)' }}>
+        {activeTab === 'news' ? (
+          <NewsSection
+            news={news}
+            search={search}
+            isAdmin={isAdmin}
+            adConfig={adConfig}
+            onSelectArticle={setSelectedArticle}
+            onOpenPublish={() => setPublishNewsOpen(true)}
+          />
+        ) : (
+          <>
         {/* Sleek Featured Game/App Spotlight */}
         {spotlight && !search && typeFilter === 'all' && platformFilter === 'All Platforms' && (
           <section
@@ -458,6 +508,8 @@ export default function App() {
             )}
           </section>
         )}
+          </>
+        )}
 
         {/* Bottom Leaderboard Ad */}
         {showFooterAd && (
@@ -520,6 +572,17 @@ export default function App() {
         }}
       />
 
+      <NewsModal
+        article={selectedArticle}
+        onClose={() => setSelectedArticle(null)}
+        isAdmin={isAdmin}
+        adminToken={adminToken}
+        onDeleted={(id) => {
+          setNews((prev) => prev.filter((n) => n.id !== id));
+          showToast('Article deleted');
+        }}
+      />
+
       {isAdmin && (
         <>
           <UploadModal
@@ -529,6 +592,15 @@ export default function App() {
             onUploaded={(created) => {
               setApps((prev) => [created, ...prev]);
               showToast(`Published "${created.title}"`);
+            }}
+          />
+          <PublishNewsModal
+            isOpen={publishNewsOpen}
+            onClose={() => setPublishNewsOpen(false)}
+            adminToken={adminToken}
+            onPublished={(created) => {
+              setNews((prev) => [created, ...prev]);
+              showToast('News article published');
             }}
           />
           <AdSettingsModal
